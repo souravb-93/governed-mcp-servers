@@ -52,13 +52,14 @@ governed-mcp audit verify ../logs/audit.jsonl
 ```
 
 ## Status: what is and is not verified
-- Verified (46 tests, plus 1 skipped here and run on Linux in CI): secret scanning, the audit
+- Verified (47 tests; the symlink test is skipped on the Windows machine it was written on and
+  runs on Linux in CI): secret scanning, the audit
   chain (tamper, delete, reorder, resume after restart, concurrent writers), the approval gate
   (bound to arguments, single use, expiry, forged answer), path escape and blocked names, every
   kind of SQL write, the table allowlist, SSRF cases (private addresses, redirects, look-alike
   hosts), and **a real server process spoken to over stdio with the MCP client**.
-- The symlink test is skipped on the Windows machine this was written on (no symlink right); it
-  runs in CI on Linux. See the Actions tab for the result.
+- Verified on GitHub Actions: all 47 tests pass on Ubuntu and Windows with Python 3.11, 3.12 and
+  3.13, including the symlink-escape test on Linux.
 - **Not verified:** use inside a real MCP desktop client. The secret scanner is a set of patterns
   plus an entropy check: it will miss some credentials and flag some non-credentials. It is a
   safety net, not a guarantee.
