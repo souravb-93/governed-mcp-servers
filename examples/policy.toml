@@ -1,0 +1,8 @@
+# Without a policy file every server is read-only. This file turns writes on, still behind approval.
+mode = "readwrite"
+approval_required = ["*"]        # every write waits for a person
+max_bytes = 200000
+max_rows = 200
+deny_paths = ["private/*", "*.sqlite"]   # added to the built-in list, which cannot be removed
+allowed_tables = []              # empty means all tables
+allowed_hosts = ["docs.example.com", "*.cdn.example.com"]

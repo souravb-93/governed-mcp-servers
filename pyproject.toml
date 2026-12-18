@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "governed-mcp-servers"
+version = "0.1.0"
+description = "MCP servers (filesystem, SQLite, HTTP) with read-only defaults, an out-of-band approval gate, a tamper-evident audit log and secret scanning."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.2,<2", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+governed-mcp = "governed_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/governed_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E731", "E501"]
